@@ -1,0 +1,12 @@
+---
+title: "Blog"
+subtitle: "Essays and reflections on plasma physics, applied mathematics, and research."
+listing:
+  contents: blog
+  template: _includes/blog-listing.ejs
+  sort: "date desc"
+  categories: true
+  filter-ui: false
+  sort-ui: false
+  fields: [date, title, description, categories]
+---

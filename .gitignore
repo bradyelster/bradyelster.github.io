@@ -1,0 +1,15 @@
+# Quarto build artifacts
+/_site/
+/.quarto/
+
+# OS & editor noise
+.DS_Store
+Thumbs.db
+*~
+*.swp
+*.swo
+.Rhistory
+.RData
+.Rproj.user/
+
+**/*.quarto_ipynb

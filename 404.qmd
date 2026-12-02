@@ -1,0 +1,7 @@
+---
+title: "Page Not Found"
+---
+
+The page you requested could not be found. It may have moved during the site redesign.
+
+Return to [Home](index.qmd), or browse [Research](research.qmd), [Notes](notes.qmd), [Blog](blog.qmd), or [CV](cv.qmd).

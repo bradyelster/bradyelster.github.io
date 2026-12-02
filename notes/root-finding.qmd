@@ -1,0 +1,35 @@
+---
+title: "Root-Finding"
+date: 2025-01-23
+categories:
+  - Numerical Methods
+description: "Working notes on root-finding algorithms and order of convergence."
+---
+
+## Root-Finding Problems
+
+$$
+\begin{aligned}
+f(x) = 0
+\end{aligned}
+$$
+
+### Bisection Method
+
+### Regula Falsi (False Position)
+
+### Newton's Method
+
+## Order of Convergence
+
+Let $r$ be the root of our function and $x_{n}$ be the $n$-th approximation to the root. Then we define the error as
+
+$$
+\epsilon_{n} = r - x_{n}.
+$$
+
+For large $n$ we assume the approximate relationship
+
+$$
+|\epsilon_{n+1}| = k |\epsilon_{n}|^{p}
+$$

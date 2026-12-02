@@ -1,0 +1,56 @@
+project:
+  type: website
+  output-dir: _site
+  render:
+    - "*.qmd"
+    - "notes/**/*.qmd"
+    - "notes/**/*.md"
+    - "blog/**/*.qmd"
+    - "blog/**/*.md"
+
+website:
+  title: "Brady Elster"
+  site-url: "https://bradyelster.github.io"
+  favicon: images/favicon.png
+  page-navigation: false
+  search: false
+  navbar:
+    title: "Brady Elster"
+    background: "#fffdf8"
+    foreground: "#1b1b1b"
+    collapse: true
+    collapse-below: md
+    right:
+      - text: "Home"
+        href: index.qmd
+      - text: "Research"
+        href: research.qmd
+      - text: "Notes"
+        href: notes.qmd
+      - text: "Blog"
+        href: blog.qmd
+      - text: "CV"
+        href: cv.qmd
+  page-footer:
+    background: "#fffdf8"
+    foreground: "#5f5b53"
+    left: "© Brady Elster"
+    right: "[Email](mailto:belster@auburn.edu) · [GitHub](https://github.com/bradyelster) · [X](https://x.com/bradyelster)"
+
+format:
+  html:
+    theme:
+      - cosmo
+      - styles.scss
+    html-math-method: katex
+    toc: false
+    toc-location: right
+    toc-depth: 3
+    link-external-newwindow: false
+    smooth-scroll: true
+    include-in-header: _includes/head.html
+    grid:
+      body-width: 780px
+      margin-width: 240px
+      sidebar-width: 220px
+      gutter-width: 1.5rem

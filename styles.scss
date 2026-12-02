@@ -1,0 +1,905 @@
+/*-- scss:defaults --*/
+
+// Editorial palette (inspired by David Hosking's academic style)
+$paper: #fffdf8;
+$paper-tint: #f6f2e9;
+$ink: #1b1b1b;
+$ink-soft: #5f5b53;
+$rule-strong: #1b1b1b;
+$rule-soft: #ddd7c8;
+$accent: #8a1c1c;
+$accent-hover: #5e1111;
+$accent-soft: rgba(138, 28, 28, 0.35);
+
+// Bootstrap / Quarto theme variable overrides
+$body-bg: $paper;
+$body-color: $ink;
+$text-muted: $ink-soft;
+$border-color: $rule-soft;
+$primary: $accent;
+$link-color: $accent;
+$link-hover-color: $accent-hover;
+$link-decoration: none;
+$link-hover-decoration: none;
+
+$font-family-display: "Playfair Display", Georgia, "Times New Roman", serif;
+$font-family-sans-serif: "Libre Caslon Text", Georgia, "Times New Roman", serif;
+$font-family-monospace: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+$headings-font-family: $font-family-display;
+$headings-font-weight: 400;
+$headings-color: $ink;
+$headings-line-height: 1.24;
+
+$font-size-root: 16px;
+$font-size-base: 1rem;
+$line-height-base: 1.72;
+
+$code-bg: $paper-tint;
+$code-color: $ink;
+$pre-bg: $paper-tint;
+
+$navbar-bg: $paper;
+$navbar-fg: $ink;
+$navbar-hl: $accent;
+
+$footer-bg: $paper;
+$footer-fg: $ink-soft;
+
+$border-radius: 0;
+$border-radius-sm: 0;
+$border-radius-lg: 0;
+
+/*-- scss:rules --*/
+
+// Base & overflow protection
+html,
+body {
+  background-color: $paper;
+  color: $ink;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h2,
+h3,
+[id] {
+  scroll-margin-top: 5rem;
+}
+
+a,
+a:hover,
+a:focus-visible {
+  text-decoration: none;
+}
+
+::selection {
+  background-color: rgba(138, 28, 28, 0.14);
+  color: $ink;
+}
+
+// Editorial masthead / navbar
+#quarto-header {
+  border-bottom: 1px solid $rule-strong;
+  background-color: $paper;
+}
+
+.navbar {
+  background-color: $paper !important;
+  padding-top: 0.95rem;
+  padding-bottom: 0.95rem;
+  box-shadow: none;
+}
+
+.navbar-container {
+  max-width: 56rem;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
+}
+
+.navbar-brand {
+  padding-top: 0.25rem;
+  padding-bottom: 0.25rem;
+}
+
+.navbar-title {
+  font-family: $font-family-display;
+  font-size: 1.3rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: $ink;
+}
+
+.navbar-nav {
+  gap: 0.35rem;
+}
+
+.navbar-nav .nav-link {
+  font-family: $font-family-sans-serif;
+  font-size: 0.78rem;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: $ink-soft !important;
+  padding: 0.45rem 0.7rem !important;
+  text-decoration: none;
+  border-bottom: 1.5px solid transparent;
+  transition: color 0.16s ease, border-color 0.16s ease;
+
+  &:hover,
+  &:focus-visible {
+    color: $accent !important;
+  }
+
+  &.active {
+    color: $accent !important;
+    border-bottom-color: $accent;
+  }
+}
+
+.navbar-toggler {
+  border: 1px solid $rule-soft;
+  border-radius: 0;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0.4rem 0.6rem;
+  color: $ink;
+  --bs-navbar-toggler-icon-bg: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='%231b1b1b' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+
+  &:focus {
+    box-shadow: 0 0 0 2px rgba(138, 28, 28, 0.22);
+  }
+}
+
+.navbar-toggler-icon {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='%231b1b1b' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e") !important;
+}
+
+// Main content measure & whitespace
+#quarto-content {
+  background-color: $paper;
+}
+
+main.content {
+  padding-top: 2.25rem;
+  padding-bottom: 3.75rem;
+  max-width: 48rem;
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+// Editorial page title block
+header#title-block-header {
+  text-align: center;
+  margin-bottom: 2.25rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid $rule-soft;
+
+  .title {
+    font-family: $font-family-display;
+    font-size: clamp(1.95rem, 3.8vw, 2.6rem);
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    line-height: 1.18;
+    color: $ink;
+    margin-bottom: 0.45rem;
+  }
+
+  .subtitle {
+    font-family: $font-family-sans-serif;
+    font-size: 1.05rem;
+    font-style: normal;
+    color: $ink-soft;
+    margin-top: 0.25rem;
+    margin-bottom: 0;
+    line-height: 1.55;
+  }
+
+  .quarto-title .subtitle {
+    font-style: normal;
+  }
+
+  .quarto-categories {
+    justify-content: center;
+    margin-top: 0.6rem;
+  }
+
+  .description {
+    color: $ink-soft;
+    max-width: 38rem;
+    margin: 0.75rem auto 0;
+    font-size: 0.98rem;
+    line-height: 1.6;
+  }
+
+  .quarto-title-meta,
+  &.quarto-title-block.default .quarto-title-meta {
+    display: flex !important;
+    grid-template-columns: none !important;
+    flex-wrap: wrap;
+    justify-content: center !important;
+    align-items: baseline;
+    gap: 1rem 2rem;
+    margin-top: 0.9rem;
+    color: $ink-soft;
+    font-size: 0.86rem;
+    text-align: center;
+
+    > div {
+      display: inline-flex;
+      align-items: baseline;
+      justify-content: center;
+      gap: 0.45rem;
+      white-space: nowrap;
+      text-align: center;
+    }
+  }
+
+  .quarto-title-meta-heading,
+  &.quarto-title-block.default .quarto-title-meta-heading {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: $ink-soft;
+    margin-top: 0 !important;
+    text-align: center;
+  }
+
+  .quarto-title-meta-contents,
+  &.quarto-title-block.default .quarto-title-meta-contents {
+    font-size: 0.86rem;
+    text-align: center;
+
+    p {
+      margin-bottom: 0;
+    }
+  }
+}
+
+// Headings & prose hierarchy
+main.content {
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: $font-family-display;
+    color: $ink;
+    font-weight: 400;
+  }
+
+  h2 {
+    text-align: center;
+    font-size: 1.5rem;
+    margin-top: 2.5rem;
+    margin-bottom: 1rem;
+    padding-bottom: 0.45rem;
+    border-bottom: 1px solid $rule-soft;
+  }
+
+  h3 {
+    text-align: center;
+    font-size: 1.2rem;
+    margin-top: 1.85rem;
+    margin-bottom: 0.7rem;
+    font-weight: 600;
+  }
+
+  h4 {
+    font-family: $font-family-sans-serif;
+    text-align: left;
+    margin-top: 1.5rem;
+    margin-bottom: 0.5rem;
+    font-size: 0.92rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: $ink-soft;
+  }
+
+  .quarto-listing h2,
+  .quarto-listing h3,
+  .callout h2,
+  .callout h3 {
+    text-align: left;
+    border-bottom: 0;
+    padding-bottom: 0;
+  }
+
+  p {
+    margin-bottom: 1.15rem;
+  }
+
+  ul,
+  ol {
+    margin-bottom: 1.25rem;
+    padding-left: 1.35rem;
+  }
+
+  li {
+    margin-bottom: 0.4rem;
+  }
+
+  hr {
+    border: 0;
+    border-top: 1px solid $rule-soft;
+    margin: 2.25rem 0;
+    opacity: 1;
+  }
+}
+
+// Homepage intro & portrait
+.home-intro {
+  display: flow-root;
+
+  > p:has(> img.home-portrait),
+  > .quarto-figure:has(img.home-portrait) {
+    float: left;
+    width: 11.5rem;
+    margin: 0.35rem 2rem 1rem 0;
+  }
+
+  img.home-portrait {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border: 1px solid $rule-soft;
+    border-radius: 3px;
+  }
+}
+
+@media (max-width: 639.98px) {
+  .home-intro {
+    > p:has(> img.home-portrait),
+    > .quarto-figure:has(img.home-portrait) {
+      float: none;
+      width: 10.5rem;
+      margin: 0 auto 1.5rem;
+    }
+  }
+}
+
+// Refined editorial links (crimson accent, no underlines)
+main.content a:not(.btn):not(.nav-link):not(.quarto-category):not(.listing-title):not(.profile-icon):not(.cv-btn) {
+  color: $accent;
+  text-decoration: none;
+  transition: color 0.15s ease;
+
+  &:hover,
+  &:focus-visible {
+    color: $accent-hover;
+    text-decoration: none;
+  }
+}
+
+// Homepage profile icon row
+.profile-icons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 1.25rem;
+  margin-top: 1.25rem;
+}
+
+.profile-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid $rule-soft;
+  border-radius: 50%;
+  background-color: transparent;
+  color: $ink !important;
+  text-decoration: none !important;
+  transition: color 0.16s ease, border-color 0.16s ease, background-color 0.16s ease;
+
+  svg {
+    display: block;
+  }
+
+  &:hover,
+  &:focus-visible {
+    color: $accent !important;
+    border-color: $accent;
+    background-color: $paper-tint;
+    text-decoration: none !important;
+  }
+}
+
+// Centered CV action buttons
+.cv-actions {
+  margin: 1.5rem 0 2.25rem;
+
+  &,
+  > p {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 1.25rem 1.75rem;
+  }
+
+  > p {
+    margin: 0;
+  }
+}
+
+.cv-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.55rem 1.35rem;
+  font-family: $font-family-sans-serif;
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  border-radius: 2px;
+  text-decoration: none !important;
+  transition: color 0.16s ease, background-color 0.16s ease, border-color 0.16s ease;
+}
+
+.cv-btn-primary {
+  border: 1px solid $accent;
+  background-color: transparent;
+  color: $accent !important;
+
+  &:hover,
+  &:focus-visible {
+    background-color: $accent;
+    border-color: $accent;
+    color: $paper !important;
+    text-decoration: none !important;
+  }
+}
+
+.cv-btn-secondary {
+  border: 1px solid $rule-soft;
+  background-color: transparent;
+  color: $ink-soft !important;
+
+  &:hover,
+  &:focus-visible {
+    border-color: $accent;
+    background-color: $paper-tint;
+    color: $accent !important;
+    text-decoration: none !important;
+  }
+}
+
+// Optional subtle editorial helpers (standard markdown needs none of these)
+.editorial-notice {
+  border-left: 2px solid $accent;
+  background-color: $paper-tint;
+  padding: 1rem 1.25rem;
+  margin: 1.5rem 0;
+  color: $ink-soft;
+  font-size: 0.96rem;
+
+  > :last-child {
+    margin-bottom: 0;
+  }
+}
+
+.contact-list {
+  list-style: none;
+  padding-left: 0 !important;
+  margin-top: 0.75rem;
+
+  li {
+    padding: 0.45rem 0;
+    border-bottom: 1px solid $rule-soft;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1rem;
+    align-items: baseline;
+
+    &:first-child {
+      border-top: 1px solid $rule-soft;
+    }
+  }
+}
+
+.contact-label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: $ink-soft;
+  min-width: 6.5rem;
+}
+
+// Blockquotes, code, figures, tables
+blockquote {
+  border-left: 2px solid $accent;
+  padding: 0.15rem 0 0.15rem 1.15rem;
+  margin: 1.5rem 0;
+  color: $ink-soft;
+  font-style: italic;
+}
+
+code {
+  font-family: $font-family-monospace;
+  font-size: 0.88em;
+  background-color: $paper-tint;
+  color: $ink;
+  padding: 0.1em 0.3em;
+}
+
+pre {
+  background-color: $paper-tint;
+  border: 1px solid $rule-soft;
+  padding: 1rem 1.15rem;
+  overflow-x: auto;
+  max-width: 100%;
+
+  code {
+    background-color: transparent;
+    padding: 0;
+    font-size: 0.86rem;
+  }
+}
+
+figure,
+.quarto-figure {
+  margin: 2rem auto;
+
+  img {
+    display: block;
+    margin: 0 auto;
+    max-width: 100%;
+    height: auto;
+    border: 1px solid $rule-soft;
+    border-radius: 2px;
+    background-color: #ffffff;
+
+    &[src$=".svg"] {
+      background-color: $paper;
+    }
+  }
+
+  figcaption {
+    margin-top: 0.75rem;
+    font-size: 0.88rem;
+    font-style: normal;
+    line-height: 1.55;
+    color: $ink-soft;
+    text-align: left;
+  }
+}
+
+figure:has(img.research-fig-narrow),
+.quarto-figure:has(img.research-fig-narrow),
+.research-fig-narrow {
+  max-width: 32rem;
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.5rem 0;
+  border-top: 1.5px solid $rule-strong;
+  border-bottom: 1.5px solid $rule-strong;
+  font-size: 0.95rem;
+
+  thead th {
+    border-bottom: 1px solid $rule-strong;
+    padding: 0.6rem 0.75rem;
+    font-weight: 700;
+    text-align: left;
+  }
+
+  tbody td {
+    border-bottom: 1px solid $rule-soft;
+    padding: 0.55rem 0.75rem;
+    vertical-align: top;
+  }
+}
+
+// KaTeX math styling & mobile-safe horizontal scrolling
+.katex {
+  font-size: 1.02em;
+}
+
+span.math.display {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+}
+
+.katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  max-width: 100%;
+  padding: 0.35rem 0;
+  margin: 1.15rem 0;
+  -webkit-overflow-scrolling: touch;
+
+  > .katex {
+    max-width: none;
+    display: inline-block;
+    text-align: initial;
+  }
+}
+
+span.math.inline {
+  overflow-wrap: break-word;
+}
+
+// Table of contents (Notes & Blog pages)
+#TOC {
+  border-left: 1px solid $rule-soft;
+  padding-left: 1rem;
+  font-size: 0.88rem;
+
+  .toc-title {
+    font-family: $font-family-sans-serif;
+    font-size: 0.74rem;
+    text-transform: uppercase;
+    letter-spacing: 0.13em;
+    color: $ink-soft;
+    margin-bottom: 0.65rem;
+  }
+
+  a {
+    color: $ink-soft;
+    text-decoration: none;
+
+    &:hover,
+    &.active {
+      color: $accent;
+      border-left-color: $accent;
+    }
+  }
+}
+
+// Quarto Listings (Notes & Blog)
+.quarto-listing {
+  margin-top: 1.25rem;
+}
+
+.quarto-listing-filter,
+.quarto-listing-sort {
+  .input-group-text {
+    background-color: $paper-tint;
+    border-color: $rule-soft;
+    color: $ink-soft;
+    font-size: 0.82rem;
+  }
+
+  .form-control,
+  .form-select {
+    background-color: $paper;
+    border-color: $rule-soft;
+    color: $ink;
+    font-size: 0.92rem;
+
+    &:focus {
+      border-color: $accent;
+      box-shadow: 0 0 0 2px rgba(138, 28, 28, 0.14);
+    }
+  }
+}
+
+.quarto-listing .quarto-post,
+.quarto-listing-default .quarto-post {
+  border-bottom: 1px solid $rule-soft;
+  padding-bottom: 1.25rem;
+  margin-bottom: 1.25rem;
+
+  .listing-title {
+    font-family: $font-family-display;
+    font-size: 1.3rem;
+    font-weight: 400;
+    margin-bottom: 0.3rem;
+
+    a {
+      color: $accent !important;
+      text-decoration: none !important;
+
+      &:hover,
+      &:focus-visible {
+        color: $accent-hover !important;
+        text-decoration: none !important;
+      }
+    }
+  }
+
+  .listing-description {
+    color: $ink;
+    font-size: 0.96rem;
+    margin-top: 0.35rem;
+
+    a,
+    a:hover,
+    a:focus-visible {
+      color: $ink !important;
+      text-decoration: none !important;
+    }
+  }
+
+  .metadata a,
+  .metadata a:hover,
+  .metadata a:focus-visible,
+  .listing-date,
+  .listing-date a,
+  .listing-date a:hover,
+  .listing-date a:focus-visible {
+    color: $ink-soft !important;
+    font-size: 0.85rem;
+    text-decoration: none !important;
+  }
+}
+
+.quarto-listing-category {
+  .category {
+    color: $ink-soft;
+    font-size: 0.88rem;
+    padding: 0.2rem 0;
+
+    &:hover,
+    &.active {
+      color: $accent;
+      font-weight: 700;
+    }
+  }
+}
+
+.quarto-category,
+.listing-category {
+  font-size: 0.72rem !important;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  background-color: $paper-tint;
+  border: 1px solid $rule-soft !important;
+  color: $ink-soft !important;
+  padding: 0.18rem 0.5rem !important;
+  text-decoration: none !important;
+}
+
+.blog-empty {
+  color: $ink-soft;
+  font-size: 1.02rem;
+  margin-top: 0.5rem;
+}
+
+#quarto-content:has(.blog-empty) #quarto-margin-sidebar {
+  display: none;
+}
+
+// Responsive CV PDF embed container (supports wrapper div or direct class on object/iframe/embed)
+.cv-pdf-frame {
+  width: 100%;
+  margin-top: 1.25rem;
+  border: 1px solid $rule-soft;
+  background-color: $paper-tint;
+
+  iframe,
+  object,
+  embed {
+    display: block;
+    width: 100%;
+    height: min(82vh, 960px);
+    min-height: 480px;
+    border: 0;
+  }
+}
+
+object.cv-pdf-frame,
+iframe.cv-pdf-frame,
+embed.cv-pdf-frame {
+  display: block;
+  width: 100%;
+  height: min(82vh, 960px);
+  min-height: 480px;
+  margin-top: 1.25rem;
+  border: 1px solid $rule-soft;
+  background-color: $paper-tint;
+}
+
+// Minimal editorial footer
+footer.footer {
+  border-top: 1px solid $rule-soft;
+  background-color: $paper;
+  color: $ink-soft;
+  margin-top: 2rem;
+
+  .nav-footer {
+    max-width: 56rem;
+    margin-left: auto;
+    margin-right: auto;
+    padding: 1.25rem 1.25rem;
+    font-size: 0.86rem;
+    color: $ink-soft;
+  }
+
+  a {
+    color: $ink-soft;
+    text-decoration: none;
+    transition: color 0.15s ease;
+
+    &:hover,
+    &:focus-visible {
+      color: $accent;
+      text-decoration: none;
+    }
+  }
+}
+
+// Mobile refinements (375px and below-md)
+@media (max-width: 767.98px) {
+  .navbar {
+    padding-top: 0.7rem;
+    padding-bottom: 0.7rem;
+  }
+
+  .navbar-container {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  .navbar-collapse {
+    margin-top: 0.75rem;
+    padding-top: 0.5rem;
+    border-top: 1px solid $rule-soft;
+  }
+
+  .navbar-nav {
+    gap: 0;
+  }
+
+  .navbar-nav .nav-link {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    padding: 0.65rem 0.25rem !important;
+    border-bottom: 1px solid $rule-soft;
+
+    &.active {
+      border-bottom-color: $rule-soft;
+      color: $accent !important;
+      font-weight: 700;
+    }
+  }
+
+  .navbar-nav .nav-item:last-child .nav-link {
+    border-bottom: 0;
+  }
+
+  main.content {
+    padding-top: 1.65rem;
+    padding-bottom: 2.75rem;
+  }
+
+  table {
+    display: block;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .cv-pdf-frame iframe,
+  .cv-pdf-frame object,
+  .cv-pdf-frame embed,
+  object.cv-pdf-frame,
+  iframe.cv-pdf-frame,
+  embed.cv-pdf-frame {
+    height: 68vh;
+    min-height: 420px;
+  }
+
+  footer.footer .nav-footer {
+    flex-direction: column;
+    gap: 0.45rem;
+    text-align: center;
+  }
+}

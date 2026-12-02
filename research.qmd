@@ -1,0 +1,71 @@
+---
+title: "Research"
+subtitle: "Asymptotic Analysis, Reduced Models & Plasma Theory"
+toc: true
+---
+
+My research is driven by an applied-mathematics, tool-first approach to theoretical plasma physics: applying modern asymptotic analysis and geometric reduction techniques, such as Kunihiro's renormalization-group / envelope (RG/E) formulation and exponential asymptotics, to construct rigorous reduced models of plasmas and extract maximal physical insight from perturbative expansions. While my doctoral dissertation focuses on magnetized fluid models of tokamak plasmas, my broader interests extend across basic plasma theory, including multi-scale low-temperature dusty plasmas and asymptotic kinetic closures.
+
+At Auburn University, I am co-advised across two complementary research groups: working with [Luca Guazzotto](https://www.auburn.edu/cosam/departments/physics/physics-faculty/guazzotto/index.htm) centers on fusion and tokamak-specific problems in two-fluid equilibrium and MHD stability, while working with [Evdokiya Kostadinova](https://www.auburn.edu/cosam/departments/physics/physics-faculty/kostadinova/) in Auburn's [Interdisciplinary Plasma Laboratory (IPL)](https://ipl.auburn.edu/) connects these mathematical tools to broader fundamental plasma questions.
+
+## Linear Tearing Mode Stability with Two-Fluid Equilibrium Flow
+
+Equilibrium flows play a critical role in determining macroscopic stability in tokamaks, and their effects have been studied extensively within single-fluid magnetohydrodynamics (MHD). In a two-fluid description, however, equilibrium ion rotation is tied to *flow surfaces* ($\Psi$) that are close to, yet distinct from, magnetic/electron surfaces ($\psi$), as observed in realistic tokamak equilibria computed with the FLOW2 code. Because the two families of surfaces do not coincide, the equilibrium plasma velocity acquires a poloidally varying component normal to the magnetic surfaces. This "normal flow" is expected to qualitatively modify magnetic-surface-localized instabilities such as tearing modes.
+
+![Poloidal cross-section of a realistic NSTX two-fluid equilibrium computed with FLOW2, illustrating the separation between electron/magnetic flux surfaces ($\psi$, blue) and ion flow surfaces ($\Psi$, orange) inside the plasma boundary ($\psi = 0$, dashed).](images/nstx-flow2.png){fig-alt="Poloidal cross-section of an NSTX two-fluid equilibrium showing slightly shifted blue magnetic psi surfaces and orange ion flow Psi surfaces inside a dashed boundary" .research-fig-narrow}
+
+To isolate this physics analytically, I investigate linear tearing mode stability in the slab approximation using the low-$\beta$, 3D reduced-MHD equations augmented with equilibrium flow terms that qualitatively model two-fluid FLOW2 equilibria. The poloidal periodicity of the normal flow introduces coupling between poloidal harmonics ("sidebands"), while the resistive layer equations acquire additional advection terms depending on odd derivatives of those sidebands.
+
+Faced with multiple independent small parameters in the resulting coupled layer system, we identify four *distinguished limits* in which the parameters are functionally related so that asymptotic analysis proceeds in terms of a single small parameter. For each distinguished limit, we derive analytic expressions for the tearing stability index ($\Delta'$), analyze the stability properties of each regime, and validate our analytical predictions against numerical simulations using my Julia solver, `TwoFluidTearing.jl`.
+
+![Numerical island and streamline reconstruction for a linear tearing mode with equilibrium flow ($m = 2$, $k_m = 0.5$, $k_n = 0.4$, $S = 10^3$, $u_x = 0.02$, $\gamma = 5.655 \times 10^{-3}$): (a) helical flux $\Psi_h$ showing the magnetic island ($w \approx 1.41$), (b) magnetic perturbation $\psi_1$, (c) total stream function $\varphi$, and (d) flow perturbation $\varphi_1$.](images/islands.jpg){fig-alt="Four-panel contour plot showing helical flux with magnetic islands, magnetic perturbation, stream function, and flow perturbation"}
+
+## Future Directions
+
+Alongside my dissertation work, I am developing two longer-term research directions aimed at bringing modern asymptotic and geometric reduction techniques to plasma modeling.
+
+### Self-Consistent Two-Fluid Reduced Models via RG/Envelope Reduction
+
+Standard reduced models of magnetized plasmas, such as Reduced MHD (RMHD) or the Fitzpatrick–Porcelli four-field model for arbitrary guide field, typically collapse equilibrium flow onto magnetic surfaces. A central goal of my future work is to derive a new, rigorous, self-consistent two-fluid reduced model that explicitly preserves the distinction between ion ($\Psi$) and electron ($\psi$) surfaces seen in FLOW2.
+
+Retaining that surface separation will allow two-fluid equilibrium normal flows and resistive tearing instabilities to be captured self-consistently within a single tractable reduced system. To construct such reduced models systematically rather than ad hoc, I am exploring geometric asymptotic reduction frameworks, particularly Kunihiro's renormalization-group / envelope (RG/E) method, to project multi-scale plasma dynamics cleanly onto slow invariant manifolds.
+
+![Conceptual illustration of the renormalization-group / envelope (RG/E) method: a family of local perturbative expansions $x(t; t_0)$ (dashed), each breaking down secularly away from $t_0$, is enveloped tangentially by a globally valid slow-manifold trajectory $x_E(t)$ (crimson).](images/rg-envelope.svg){fig-alt="Diagram of local dashed perturbative curves tangent to a smooth crimson global envelope curve at contact times t1 through t4"}
+
+### Exponential Asymptotics & Resurgence in Plasma Physics
+
+Conventional perturbation theory in plasma physics typically truncates asymptotic expansions at low algebraic order, leaving open *where* those series break down and *what* physics lies hidden beyond all orders. I am interested in applying exponential asymptotics (*asymptotics beyond all orders*) and Écalle's resurgence theory to divergent perturbative series in magnetized and basic plasmas.
+
+Understanding the Borel-plane singularity structure and Stokes phenomenon in plasma differential equations promises sharper criteria for when reduced descriptions fail and new theories are needed, as well as tools to uncover exponentially small contributions in plasma wave propagation, resistive boundary layers, multi-scale dusty plasmas, and asymptotic kinetic closures.
+
+![Schematic complex Borel $\zeta$-plane illustrating discrete singularities ($\zeta_1, \zeta_2, \zeta_3$) along a Stokes ray ($\theta_S$), lateral Borel–Laplace integration rays ($\mathcal{C}_+, \mathcal{C}_-$), and the Hankel contour discontinuity encoding exponentially small terms $\sim e^{-\zeta_1/\varepsilon}$ switched on across the Stokes ray.](images/borel-stokes.svg){fig-alt="Diagram of the complex Borel zeta-plane with discrete singularities along a Stokes ray, lateral Laplace rays C+ and C-, and a crimson Hankel contour wrapping around zeta1"}
+
+## Manuscripts, Presentations & Seminars
+
+See also my [Google Scholar](https://scholar.google.com/citations?hl=en&user=x1v6gJQAAAAJ) and [ORCID](https://orcid.org/0009-0009-4851-1356) profiles.
+
+### Manuscript in Preparation
+
+- **B. Elster**, L. Guazzotto, and E. Kostadinova, *"Generalizing the Classical Tearing Instability with Two-Fluid Equilibrium Flow,"* in preparation for submission to *Physics of Plasmas*.
+
+### Conference Presentations & Departmental Seminars
+
+#### 2026
+- **APS Division of Plasma Physics (APS-DPP), 2026** (*Talk*): "Generalizing the Classical Tearing Instability with Two-Fluid Equilibrium Flow" · `[TODO: link/embed PDF slides]`
+- **Sherwood Fusion Theory Conference, 2026** (*Poster*) · `[TODO: add title & link/embed PPT/PDF poster]`
+- **Auburn University Plasma Seminar, 2026** (*Talk*) · `[TODO: add title & link/embed PDF slides]`
+
+#### 2025
+- **APS Division of Plasma Physics (APS-DPP), 2025** (*Poster*) · `[TODO: add title & link/embed PPT/PDF poster]` *(supported solely by DE-SC0023061)*
+- **MHD Workshop, 2025** (*Poster*) · `[TODO: add title & link/embed PPT/PDF poster]`
+- **Sherwood Fusion Theory Conference, 2025** (*Poster*) · `[TODO: add title & link/embed PPT/PDF poster]`
+
+#### 2024
+- **APS Division of Plasma Physics (APS-DPP), 2024** (*Talk*) · `[TODO: add title & link/embed PDF slides]`
+- **MHD Workshop, 2024** (*Talk*) · `[TODO: add title & link/embed PDF slides]` *(supported solely by DE-SC0023061)*
+- **Auburn University Plasma Seminar, 2024** (*Talk*) · `[TODO: add title & link/embed PDF slides]`
+
+## Software & Support
+
+- **TwoFluidTearing.jl:** Julia solver in active development for reduced-MHD equations in periodic slab geometry, combining matrix eigenvalue and shooting methods to validate analytical two-fluid tearing predictions (`[TODO: add GitHub link once public]`).
+- **Funding:** Research supported by the U.S. Department of Energy under grants `DE-SC0023061`, `DE-SC0024547`, and `DE-SC0014196` (with MHD Workshop 2024 and APS-DPP 2025 supported solely under `DE-SC0023061`).

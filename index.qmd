@@ -1,0 +1,18 @@
+---
+title: "Brady Elster"
+subtitle: "Ph.D. Candidate in Plasma Physics · Auburn University"
+---
+
+::: {.home-intro}
+![](images/myphoto.jpg){.home-portrait fig-alt="Portrait of Brady Elster"}
+
+I am a Ph.D. candidate in physics at Auburn University studying plasma physics and fusion theory, co-advised by [Luca Guazzotto](https://www.auburn.edu/cosam/departments/physics/physics-faculty/guazzotto/index.htm) and [Evdokiya Kostadinova](https://www.auburn.edu/cosam/departments/physics/physics-faculty/kostadinova/) ([Interdisciplinary Plasma Laboratory](https://ipl.auburn.edu/)). My dissertation research investigates the effects of two-fluid equilibrium flows on linear resistive tearing mode stability in tokamak plasmas.
+
+Prior to Auburn, I earned a B.S. in Physics from Ithaca College. I hold an M.S. in Physics from Auburn University and am actively pursuing a Ph.D. in Physics at Auburn University, with an expected graduation date of December 2027.
+
+This website brings together my [research](research.qmd), public [study notes](notes.qmd), occasional [writing](blog.qmd), [curriculum vitae](cv.qmd), and open-source code on [GitHub](https://github.com/bradyelster).
+:::
+
+## Contact & Profiles
+
+{{< include _includes/profile-icons.html >}}
