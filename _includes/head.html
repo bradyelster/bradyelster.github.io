@@ -1,0 +1,74 @@
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,700&display=swap" rel="stylesheet">
+<script>
+(function () {
+  // Ensure quarto:offset meta exists when website.search is disabled so subpages resolve /listings.json cleanly.
+  if (!document.querySelector('meta[name="quarto:offset"]')) {
+    const icon = document.querySelector('link[rel="icon"]');
+    const href = icon ? icon.getAttribute("href") || "" : "";
+    const offset = href.replace(/images\/favicon\.png$/, "") || "./";
+    const meta = document.createElement("meta");
+    meta.name = "quarto:offset";
+    meta.content = offset;
+    document.head.appendChild(meta);
+  }
+
+  const GLOBAL_KATEX_MACROS = {
+    "\\ihat": "\\mathbf{\\hat{\\imath}}",
+    "\\jhat": "\\mathbf{\\hat{\\jmath}}",
+    "\\rhat": "\\boldsymbol{\\hat{r}}",
+    "\\zhat": "\\boldsymbol{\\hat{z}}",
+    "\\yhat": "\\boldsymbol{\\hat{y}}",
+    "\\xhat": "\\boldsymbol{\\hat{x}}",
+    "\\abs": "\\left|#1\\right|",
+    "\\LL": "\\left(",
+    "\\RR": "\\right)",
+    "\\pderiv": "\\frac{\\partial^{#1}{#2}}{\\partial{#3}^{#1}}",
+    "\\tderiv": "\\frac{d^{#1}{#2}}{d{#3}^{#1}}",
+    "\\grad": "\\vec{\\nabla}"
+  };
+
+  function patchKatex() {
+    if (!window.katex || window.katex.__siteMacrosPatched) {
+      return;
+    }
+
+    const origRender = window.katex.render.bind(window.katex);
+    const origRenderToString =
+      typeof window.katex.renderToString === "function"
+        ? window.katex.renderToString.bind(window.katex)
+        : null;
+
+    function applyGlobalMacros(options) {
+      const opts = options ? Object.assign({}, options) : {};
+      if (opts.macros && typeof opts.macros === "object") {
+        for (const [key, value] of Object.entries(GLOBAL_KATEX_MACROS)) {
+          if (!Object.prototype.hasOwnProperty.call(opts.macros, key)) {
+            opts.macros[key] = value;
+          }
+        }
+      } else {
+        opts.macros = Object.assign({}, GLOBAL_KATEX_MACROS);
+      }
+      return opts;
+    }
+
+    window.katex.render = function (expression, baseNode, options) {
+      return origRender(expression, baseNode, applyGlobalMacros(options));
+    };
+
+    if (origRenderToString) {
+      window.katex.renderToString = function (expression, options) {
+        return origRenderToString(expression, applyGlobalMacros(options));
+      };
+    }
+
+    window.katex.__siteMacrosPatched = true;
+  }
+
+  // Runs before Pandoc's DOMContentLoaded KaTeX pass (this script is in <head> before $math$).
+  patchKatex();
+  document.addEventListener("DOMContentLoaded", patchKatex);
+})();
+</script>

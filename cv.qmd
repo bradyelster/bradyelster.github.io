@@ -1,0 +1,76 @@
+---
+title: "Curriculum Vitae"
+subtitle: "Education, research experience, software projects, and technical skills."
+---
+
+::: {.cv-actions}
+[Download CV (PDF)](files/Elster_CurrentResume.pdf){.cv-btn .cv-btn-primary}
+[View Embedded PDF](#pdf-viewer){.cv-btn .cv-btn-secondary}
+:::
+
+## Education
+
+**Auburn University**, Auburn, AL
+
+- **Doctor of Philosophy in Physics** *(May 2024 – Present)*
+- **Master of Science in Physics** *(Aug. 2022 – May 2024)*
+
+**Ithaca College**, Ithaca, NY
+
+- **Bachelor of Science in Physics**, Minor in Mathematics *(Aug. 2018 – May 2022)*
+
+## Experience
+
+**Graduate Research Assistant**, Auburn University, Auburn, AL *(June 2024 – Present)*
+
+- Conducting research on the stability of linear tearing modes in plasma, focusing on two-fluid effects.
+- Acquiring and applying advanced knowledge in numerical methods for solving stiff differential equations and eigenvalue problems.
+- Developing a computational code that integrates discretization and shooting methods to solve stiff eigenvalue differential equations.
+
+**Graduate Teaching Assistant**, Auburn University, Auburn, AL *(Aug. 2022 – May 2024)*
+
+- Instructed the laboratory sections of introductory algebra- and calculus-based physics courses.
+- Designed a semester-long curriculum of student activities informed by evidence-based physics education research.
+- Provided weekly tutoring to introductory physics students in the department's Physics Resource Room.
+
+**Undergraduate Research Assistant**, Ithaca College, Ithaca, NY *(June 2020 – May 2022)*
+
+- Examined and characterized the stellar spectra of select Herbig Ae/Be stars in the Small Magellanic Cloud (SMC).
+- Measured stellar temperatures from spectral data using curve-fitting tools in Python.
+- Identified a relationship between accretion luminosity and Balmer Jump discontinuity using data denoising and interpolation techniques.
+
+## Projects
+
+**TwoFluidTearing.jl** (*Julia, Git*, January 2023 – Present)
+
+- Developing an open-source Julia code to solve reduced-MHD equations in periodic slab geometry.
+- Utilizing a combination of matrix eigenvalue and shooting methods for efficient solving.
+- Implementing parallel programming techniques in many functions to improve performance and extend functionality and generalizability.
+- Benchmarking the code against theoretical predictions to check the reliability of the solutions.
+
+**SMCppd.py** (*Python, Git*, June 2020 – May 2022)
+
+- Contributed essential Python code for stellar temperature calculation.
+- Measured differences in stellar atmosphere models compared to experimental spectral data.
+- Created an algorithm to read data files, denoise and smooth data, and take numerical measurements.
+
+## Technical Skills
+
+- **Languages:** Julia, Python, FORTRAN, R, Mojo
+- **Software:** Git, VSCode, MATLAB, Mathematica
+- **Libraries:** PyTorch, NumPy, Matplotlib, SciPy, AstroPy, pandas, Makie, chebfun, ggplot
+- **Frameworks:** Dedalus (Python), SciML (Julia)
+
+## Plasma Physics Coursework
+
+- **Survey of Plasma Physics:** Graduate elective covering definition of a plasma, single-particle motion, and basic MHD.
+- **Plasma Waves:** Graduate elective covering Landau damping, waves in cold/warm plasma, and magnetosonic & Alfvén waves.
+- **Plasma Material Interactions:** Graduate elective on tokamak scrape-off layer physics: divertors/limiters and sputtering.
+
+## Full Document (PDF) {#pdf-viewer}
+
+::: {.cv-pdf-frame}
+<object data="files/Elster_CurrentResume.pdf" type="application/pdf" aria-label="Brady Elster Curriculum Vitae PDF">
+  <p style="padding: 1.25rem; margin: 0;">Your browser does not support inline PDF viewing. <a href="files/Elster_CurrentResume.pdf">Download the CV (PDF)</a> instead.</p>
+</object>
+:::

@@ -1,0 +1,26 @@
+---
+title: "Tearing Modes"
+date: 2024-09-01
+categories:
+  - Plasma Physics
+  - MHD Instabilities
+description: "Working notes and outline on linear and nonlinear tearing mode theory in reduced MHD."
+---
+
+We begin with the reduced MHD equations:
+
+$$
+\begin{aligned}
+\rho \partial_{t} = \grad p_{1} + \vec{J}_{1} \times \vec{B} + \vec{J} \times \vec{B}_{1}
+\end{aligned}
+$$
+
+## Linear Tearing Modes
+
+### No Equilibrium Flow
+
+### Shear & Radial Flows
+
+## Nonlinear Tearing Modes
+
+## Magnetic Islands

@@ -1,0 +1,12 @@
+---
+title: "Notes"
+subtitle: "Study notes and derivations in plasma physics, applied mathematics, and computational methods."
+listing:
+  contents: notes
+  type: default
+  sort: "date desc"
+  categories: true
+  sort-ui: [title, date]
+  filter-ui: true
+  fields: [date, title, description, categories]
+---
