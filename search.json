@@ -1,0 +1,198 @@
+[
+  {
+    "objectID": "research.html",
+    "href": "research.html",
+    "title": "Research",
+    "section": "",
+    "text": "My research is driven by an applied-mathematics, tool-first approach to theoretical plasma physics: applying modern asymptotic analysis and geometric reduction techniques, such as the renormalization-group / envelope (RG/E) method and exponential asymptotics, to construct rigorous reduced models of plasmas and extract maximal physical insight from perturbative expansions. While my doctoral dissertation focuses on magnetized fluid models of tokamak plasmas, my broader interests extend across basic plasma theory, including multi-scale low-temperature dusty plasmas and asymptotic kinetic closures.\nAt Auburn University, I am co-advised across two complementary research groups: working with Luca Guazzotto centers on fusion and tokamak-specific problems in two-fluid equilibrium and MHD stability, while working with Evdokiya Kostadinova in Auburn’s Interdisciplinary Plasma Laboratory (IPL) connects these mathematical tools to broader fundamental plasma questions."
+  },
+  {
+    "objectID": "research.html#linear-tearing-mode-stability-with-two-fluid-equilibrium-flow",
+    "href": "research.html#linear-tearing-mode-stability-with-two-fluid-equilibrium-flow",
+    "title": "Research",
+    "section": "Linear Tearing Mode Stability with Two-Fluid Equilibrium Flow",
+    "text": "Linear Tearing Mode Stability with Two-Fluid Equilibrium Flow\nEquilibrium flows play a critical role in determining macroscopic stability in tokamaks, and their effects have been studied extensively within single-fluid magnetohydrodynamics (MHD). In a two-fluid description, however, equilibrium ion rotation is tied to flow surfaces (\\Psi) that are close to, yet distinct from, magnetic/electron surfaces (\\psi), as observed in realistic tokamak equilibria computed with the FLOW2 code. Because the two families of surfaces do not coincide, the equilibrium plasma velocity acquires a poloidally varying component normal to the magnetic surfaces. This “normal flow” is expected to qualitatively modify magnetic-surface-localized instabilities such as tearing modes.\n\n\n\nPoloidal cross-section of a realistic NSTX two-fluid equilibrium computed with FLOW2, illustrating the separation between electron/magnetic flux surfaces (\\psi, blue) and ion flow surfaces (\\Psi, orange) inside the plasma boundary (\\psi = 0, dashed).\n\n\nTo isolate this physics analytically, I investigate linear tearing mode stability in the slab approximation using the low-\\beta, 3D reduced-MHD equations augmented with equilibrium flow terms that qualitatively model two-fluid FLOW2 equilibria. The poloidal periodicity of the normal flow introduces coupling between poloidal harmonics (“sidebands”), while the resistive layer equations acquire additional advection terms depending on odd derivatives of those sidebands.\nFaced with multiple independent small parameters in the resulting coupled layer system, we identify four distinguished limits in which the parameters are functionally related so that asymptotic analysis proceeds in terms of a single small parameter. For each distinguished limit, we derive analytic expressions for the tearing stability index (\\Delta'), analyze the stability properties of each regime, and validate our analytical predictions against numerical simulations using my Julia solver, TwoFluidTearing.jl.\n\n\n\nNumerical island and streamline reconstruction for a linear tearing mode with equilibrium flow (m = 2, k_m = 0.5, k_n = 0.4, S = 10^3, u_x = 0.02, \\gamma = 5.655 \\times 10^{-3}): (a) helical flux \\Psi_h showing the magnetic island (w \\approx 1.41), (b) magnetic perturbation \\psi_1, (c) total stream function \\varphi, and (d) flow perturbation \\varphi_1."
+  },
+  {
+    "objectID": "research.html#future-directions",
+    "href": "research.html#future-directions",
+    "title": "Research",
+    "section": "Future Directions",
+    "text": "Future Directions\nAlongside my dissertation work, I am developing two longer-term research directions aimed at bringing modern asymptotic and geometric reduction techniques to plasma modeling.\n\nSelf-Consistent Two-Fluid Reduced Models via RG/Envelope Reduction\nStandard reduced models of magnetized plasmas, such as Reduced MHD (RMHD) or the Fitzpatrick–Porcelli four-field model for arbitrary guide field, typically collapse equilibrium flow onto magnetic surfaces. A central goal of my future work is to derive a new, rigorous, self-consistent two-fluid reduced model that explicitly preserves the distinction between ion (\\Psi) and electron (\\psi) surfaces seen in FLOW2.\nRetaining that surface separation will allow two-fluid equilibrium normal flows and resistive tearing instabilities to be captured self-consistently within a single tractable reduced system. To construct such reduced models systematically rather than ad hoc, I am exploring geometric asymptotic reduction frameworks, particularly the renormalization-group / envelope (RG/E) method in the geometrical style developed by Kunihiro and colleagues (Kunihiro 1995, 1997; Hatta & Kunihiro 2002; Kunihiro, Kikuchi & Tsumura 2022/2023), to project multi-scale plasma dynamics cleanly onto slow invariant manifolds.\n\n\n\nIllustration of the renormalization-group / envelope (RG/E) method for the weakly damped harmonic oscillator \\ddot{x} + 2\\varepsilon\\dot{x} + x = 0 (\\varepsilon = 0.08). (a) The naive O(\\varepsilon) perturbative expansion about t_0 = 0 (dashed) suffers secular breakdown for t \\gtrsim \\varepsilon^{-1}, whereas the RG/E resummed trajectory (crimson) closely tracks the exact solution (blue). (b) Geometric envelope construction: a one-parameter family of local O(\\varepsilon) amplitude expansions A_{\\mathrm{loc}}(t; t_0) (dashed), each diverging into the unphysical A_{\\mathrm{loc}} &lt; 0 regime away from t_0, envelopes the global slow-manifold amplitude A_E(t) = e^{-\\varepsilon t} tangentially at t = t_0 (\\partial_{t_0} A_{\\mathrm{loc}} = 0).\n\n\n\n\nExponential Asymptotics & Resurgence in Plasma Physics\nConventional perturbation theory in plasma physics typically truncates asymptotic expansions at low algebraic order, leaving open where those series break down and what physics lies hidden beyond all orders. I am interested in applying exponential asymptotics (asymptotics beyond all orders) and Écalle’s resurgence theory, building on the Stokes-smoothing and applied exponential-asymptotics frameworks of Berry (1989), Olde Daalhuis et al. (1995), Chapman, King & Adams (1998), and Crew & Trinh (2024), to divergent perturbative series in magnetized and basic plasmas.\nUnderstanding the Borel-plane singularity structure and Stokes phenomenon in plasma differential equations promises sharper criteria for when reduced descriptions fail and new theories are needed, as well as tools to uncover exponentially small contributions in plasma wave propagation, resistive boundary layers, multi-scale dusty plasmas, and asymptotic kinetic closures.\n\n\n\nExact Borel-plane singularity structure and Stokes smoothing for Stirling’s asymptotic series R(z) = \\ln\\Gamma(z) - (z - \\tfrac{1}{2})\\ln z + z - \\tfrac{1}{2}\\ln(2\\pi). (a) Contours of \\log_{10}|\\hat{R}(\\zeta)| for the Borel transform \\hat{R}(\\zeta) = \\zeta^{-1}[(e^\\zeta - 1)^{-1} - \\zeta^{-1} + \\tfrac{1}{2}], displaying discrete simple poles at \\zeta_m = 2\\pi i m, lateral Borel–Laplace integration rays (\\mathcal{C}_+, \\mathcal{C}_-), and the Hankel contour \\mathcal{H} around \\zeta_1 = 2\\pi i. (b) Stokes multiplier S(\\arg z) computed directly from the exact remainder after optimal truncation (|z| = 3.5, N^* = 11, crimson) compared against Berry’s (1989) universal error-function smoothing law \\tfrac{1}{2}[1 + \\mathrm{erf}(\\sigma)] (blue) across the Stokes line \\arg z = \\pi/2.\n\n\n\n\nSelected References\n\nT. Kunihiro, “A Geometrical Formulation of the Renormalization Group Method for Global Analysis,” Prog. Theor. Phys. 94, 503–514 (1995). doi:10.1143/PTP.94.503\nT. Kunihiro, “The Renormalization-Group Method Applied to Asymptotic Analysis of Vector Fields,” Prog. Theor. Phys. 97, 179–200 (1997). doi:10.1143/PTP.97.179\nY. Hatta and T. Kunihiro, “Renormalization Group Method Applied to Kinetic Equations: Roles of Initial Values and Time,” Ann. Phys. 298, 24–57 (2002). doi:10.1006/aphy.2002.6234\nT. Kunihiro, Y. Kikuchi, and K. Tsumura, Geometrical Formulation of Renormalization-Group Method as an Asymptotic Analysis: With Applications to Derivation of Causal Fluid Dynamics, Fundamental Theories of Physics, Vol. 206, Springer (2022; softcover 2023). doi:10.1007/978-981-16-8189-9\nM. V. Berry, “Uniform asymptotic smoothing of Stokes’s discontinuities,” Proc. R. Soc. Lond. A 422, 7–21 (1989). doi:10.1098/rspa.1989.0018\nA. B. Olde Daalhuis, S. J. Chapman, J. R. King, J. R. Ockendon, and R. H. Tew, “Stokes Phenomenon and Matched Asymptotic Expansions,” SIAM J. Appl. Math. 55, 1469–1483 (1995). doi:10.1137/S0036139994261769\nS. J. Chapman, J. R. King, and K. L. Adams, “Exponential asymptotics and Stokes lines in nonlinear ordinary differential equations,” Proc. R. Soc. Lond. A 454, 2733–2755 (1998). doi:10.1098/rspa.1998.0278\nS. Crew and P. H. Trinh, “Resurgent aspects of applied exponential asymptotics,” Stud. Appl. Math. 152, 974–1025 (2024). doi:10.1111/sapm.12660"
+  },
+  {
+    "objectID": "research.html#manuscripts-presentations-seminars",
+    "href": "research.html#manuscripts-presentations-seminars",
+    "title": "Research",
+    "section": "Manuscripts, Presentations & Seminars",
+    "text": "Manuscripts, Presentations & Seminars\nSee also my Google Scholar and ORCID profiles.\n\nManuscript in Preparation\n\nB. Elster, L. Guazzotto, and E. Kostadinova, “Generalizing the Classical Tearing Instability with Two-Fluid Equilibrium Flow,” in preparation for submission to Physics of Plasmas.\n\n\n\nConference Presentations & Departmental Seminars\n\n2026\n\nAPS Division of Plasma Physics (APS-DPP), 2026 (Talk): “Generalizing the Classical Tearing Instability with Two-Fluid Equilibrium Flow” · [TODO: link/embed PDF slides]\nSherwood Fusion Theory Conference, 2026 (Poster) · [TODO: add title & link/embed PPT/PDF poster]\nAuburn University Plasma Seminar, 2026 (Talk) · [TODO: add title & link/embed PDF slides]\n\n\n\n2025\n\nAPS Division of Plasma Physics (APS-DPP), 2025 (Poster) · [TODO: add title & link/embed PPT/PDF poster] (supported solely by DE-SC0023061)\nMHD Workshop, 2025 (Poster) · [TODO: add title & link/embed PPT/PDF poster]\nSherwood Fusion Theory Conference, 2025 (Poster) · [TODO: add title & link/embed PPT/PDF poster]\n\n\n\n2024\n\nAPS Division of Plasma Physics (APS-DPP), 2024 (Talk) · [TODO: add title & link/embed PDF slides]\nMHD Workshop, 2024 (Talk) · [TODO: add title & link/embed PDF slides] (supported solely by DE-SC0023061)\nAuburn University Plasma Seminar, 2024 (Talk) · [TODO: add title & link/embed PDF slides]"
+  },
+  {
+    "objectID": "research.html#software-support",
+    "href": "research.html#software-support",
+    "title": "Research",
+    "section": "Software & Support",
+    "text": "Software & Support\n\nTwoFluidTearing.jl: Julia solver in active development for reduced-MHD equations in periodic slab geometry, combining matrix eigenvalue and shooting methods to validate analytical two-fluid tearing predictions ([TODO: add GitHub link once public]).\nFunding: Research supported by the U.S. Department of Energy under grants DE-SC0023061, DE-SC0024547, and DE-SC0014196 (with MHD Workshop 2024 and APS-DPP 2025 supported solely under DE-SC0023061)."
+  },
+  {
+    "objectID": "notes/root-finding.html",
+    "href": "notes/root-finding.html",
+    "title": "Root-Finding",
+    "section": "",
+    "text": "\\begin{aligned}\nf(x) = 0\n\\end{aligned}"
+  },
+  {
+    "objectID": "notes/root-finding.html#root-finding-problems",
+    "href": "notes/root-finding.html#root-finding-problems",
+    "title": "Root-Finding",
+    "section": "",
+    "text": "\\begin{aligned}\nf(x) = 0\n\\end{aligned}"
+  },
+  {
+    "objectID": "notes/root-finding.html#order-of-convergence",
+    "href": "notes/root-finding.html#order-of-convergence",
+    "title": "Root-Finding",
+    "section": "Order of Convergence",
+    "text": "Order of Convergence\nLet r be the root of our function and x_{n} be the n-th approximation to the root. Then we define the error as\n\n\\epsilon_{n} = r - x_{n}.\n\nFor large n we assume the approximate relationship\n\n|\\epsilon_{n+1}| = k |\\epsilon_{n}|^{p}"
+  },
+  {
+    "objectID": "notes/dust-acoustic-waves.html",
+    "href": "notes/dust-acoustic-waves.html",
+    "title": "Dust Acoustic Waves",
+    "section": "",
+    "text": "When dust particles and plasma merge to form a dusty plasma, the usual plasma wave modes, e.g., ion-acoustic, ion-cyclotron, etc., are modified because a percentage of the electrons become attached to the dust grains so that the equilibrium charge neutrality condition becomes\n\nn_{i o} = n_{e o} + Z_d n_{d o}\n\nwhere n_{j o}\\ (j = i, e, d) are the (ion, electron, dust) zero-order densities and Z_d = Q_d / e is the dust charge number. For these plasma modes, the relatively massive dust grains do not participate in the wave dynamics and are treated as an immobile negatively charged background distribution. On the other hand, the dust-acoustic mode frequencies are typically well below the electron and ion plasma frequencies, so that both the electrons and ions can be assumed to be in Boltzmann equilibrium."
+  },
+  {
+    "objectID": "notes/dust-acoustic-waves.html#overview",
+    "href": "notes/dust-acoustic-waves.html#overview",
+    "title": "Dust Acoustic Waves",
+    "section": "",
+    "text": "When dust particles and plasma merge to form a dusty plasma, the usual plasma wave modes, e.g., ion-acoustic, ion-cyclotron, etc., are modified because a percentage of the electrons become attached to the dust grains so that the equilibrium charge neutrality condition becomes\n\nn_{i o} = n_{e o} + Z_d n_{d o}\n\nwhere n_{j o}\\ (j = i, e, d) are the (ion, electron, dust) zero-order densities and Z_d = Q_d / e is the dust charge number. For these plasma modes, the relatively massive dust grains do not participate in the wave dynamics and are treated as an immobile negatively charged background distribution. On the other hand, the dust-acoustic mode frequencies are typically well below the electron and ion plasma frequencies, so that both the electrons and ions can be assumed to be in Boltzmann equilibrium."
+  },
+  {
+    "objectID": "notes/dust-acoustic-waves.html#physics-model",
+    "href": "notes/dust-acoustic-waves.html#physics-model",
+    "title": "Dust Acoustic Waves",
+    "section": "Physics Model",
+    "text": "Physics Model\nThe simplest model of the dust-acoustic wave is to consider the ions, electrons, and dust as a multi-component fluid. The ions, electrons, and dust are taken to be at rest and homogeneous in zero order, having constant temperatures T_i, T_e, and T_d, and the dust charge is assumed to be constant. The dust obeys the continuity and momentum equations\n\n\\begin{aligned}\n\\frac{\\partial n_d}{\\partial t} + \\frac{\\partial}{\\partial x}\\left(n_d u_d\\right) &= 0 \\\\\nm_d n_d\\left(\\frac{\\partial u_d}{\\partial t} + u_d \\frac{\\partial u_d}{\\partial x}\\right) &= -\\gamma_d k T_d \\frac{\\partial n_d}{\\partial x} + e n_d Z_d \\frac{\\partial \\varphi}{\\partial x}\n\\end{aligned}\n\nwhere m_d is the mass of the dust particles, u_d is the dust fluid velocity, \\gamma_d is the ratio of specific heats for the dust fluid, and \\varphi is the electrostatic potential. The inertia terms in the electron and ion momentum equations are ignored (Boltzmann):\n\n\\begin{aligned}\n0 &= -k T_i \\frac{\\partial n_i}{\\partial x} - e n_i \\frac{\\partial \\varphi}{\\partial x} \\\\\n0 &= -k T_e \\frac{\\partial n_e}{\\partial x} + e n_e \\frac{\\partial \\varphi}{\\partial x}\n\\end{aligned}\n\nThe potential, \\varphi, is related to the charge densities by Poisson’s equation\n\n\\frac{\\partial^2 \\varphi}{\\partial x^2} = -\\frac{e}{\\varepsilon_0}\\left(n_i - n_e - Z_d n_d\\right)"
+  },
+  {
+    "objectID": "notes/dust-acoustic-waves.html#dispersion-relation",
+    "href": "notes/dust-acoustic-waves.html#dispersion-relation",
+    "title": "Dust Acoustic Waves",
+    "section": "Dispersion Relation",
+    "text": "Dispersion Relation\nLinearizing the previous equations and Fourier transforming along x and t yields the following dispersion relation:\n\n\\omega^2 / k^2 = \\left(\\frac{k T_d}{m_d} + \\frac{\\lambda_D^2 \\omega_{p d}^2}{1 + k^2 \\lambda_D^2}\\right)\n\nwhere \\lambda_D = \\left(\\lambda_{D e}^{-2} + \\lambda_{D i}^{-2}\\right)^{-1 / 2}, \\lambda_{D j} = \\left(\\varepsilon_0 k T_j / e^2 n_{j o}\\right)^{1 / 2}, and \\omega_{p d} = \\left(e^2 Z_d^2 n_{d o} / \\varepsilon_0 m_d\\right)^{1 / 2}.\nFor the case of cold dust (T_d \\to 0) and in the long-wavelength limit (k^2 \\lambda_D^2 \\ll 1), the dispersion relation reduces to \\omega / k = c_{D A}, where c_{D A} is the dust-acoustic speed given by\n\nc_{D A}^2 = \\left(\\frac{k T_i}{m_d} \\frac{n_{d o}}{n_{i o}} Z_d^2\\right)"
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Brady Elster",
+    "section": "",
+    "text": "I am a Ph.D. candidate in physics at Auburn University studying plasma physics and fusion theory, co-advised by Luca Guazzotto and Evdokiya Kostadinova (Interdisciplinary Plasma Laboratory). My dissertation research investigates the effects of two-fluid equilibrium flows on linear resistive tearing mode stability in tokamak plasmas.\nPrior to Auburn, I earned a B.S. in Physics from Ithaca College. I hold an M.S. in Physics from Auburn University and am actively pursuing a Ph.D. in Physics at Auburn University, with an expected graduation date of December 2027.\nThis website brings together my research, public study notes, occasional writing, curriculum vitae, and open-source code on GitHub."
+  },
+  {
+    "objectID": "index.html#contact-profiles",
+    "href": "index.html#contact-profiles",
+    "title": "Brady Elster",
+    "section": "Contact & Profiles",
+    "text": "Contact & Profiles"
+  },
+  {
+    "objectID": "blog.html",
+    "href": "blog.html",
+    "title": "Blog",
+    "section": "",
+    "text": "Posts coming soon.\n\nNo matching items"
+  },
+  {
+    "objectID": "cv.html",
+    "href": "cv.html",
+    "title": "Curriculum Vitae",
+    "section": "",
+    "text": "Download CV (PDF) View Embedded PDF"
+  },
+  {
+    "objectID": "cv.html#education",
+    "href": "cv.html#education",
+    "title": "Curriculum Vitae",
+    "section": "Education",
+    "text": "Education\nAuburn University, Auburn, AL\n\nDoctor of Philosophy in Physics (May 2024 – Present)\nMaster of Science in Physics (Aug. 2022 – May 2024)\n\nIthaca College, Ithaca, NY\n\nBachelor of Science in Physics, Minor in Mathematics (Aug. 2018 – May 2022)"
+  },
+  {
+    "objectID": "cv.html#experience",
+    "href": "cv.html#experience",
+    "title": "Curriculum Vitae",
+    "section": "Experience",
+    "text": "Experience\nGraduate Research Assistant, Auburn University, Auburn, AL (June 2024 – Present)\n\nConducting research on the stability of linear tearing modes in plasma, focusing on two-fluid effects.\nAcquiring and applying advanced knowledge in numerical methods for solving stiff differential equations and eigenvalue problems.\nDeveloping a computational code that integrates discretization and shooting methods to solve stiff eigenvalue differential equations.\n\nGraduate Teaching Assistant, Auburn University, Auburn, AL (Aug. 2022 – May 2024)\n\nInstructed the laboratory sections of introductory algebra- and calculus-based physics courses.\nDesigned a semester-long curriculum of student activities informed by evidence-based physics education research.\nProvided weekly tutoring to introductory physics students in the department’s Physics Resource Room.\n\nUndergraduate Research Assistant, Ithaca College, Ithaca, NY (June 2020 – May 2022)\n\nExamined and characterized the stellar spectra of select Herbig Ae/Be stars in the Small Magellanic Cloud (SMC).\nMeasured stellar temperatures from spectral data using curve-fitting tools in Python.\nIdentified a relationship between accretion luminosity and Balmer Jump discontinuity using data denoising and interpolation techniques."
+  },
+  {
+    "objectID": "cv.html#projects",
+    "href": "cv.html#projects",
+    "title": "Curriculum Vitae",
+    "section": "Projects",
+    "text": "Projects\nTwoFluidTearing.jl (Julia, Git, January 2023 – Present)\n\nDeveloping an open-source Julia code to solve reduced-MHD equations in periodic slab geometry.\nUtilizing a combination of matrix eigenvalue and shooting methods for efficient solving.\nImplementing parallel programming techniques in many functions to improve performance and extend functionality and generalizability.\nBenchmarking the code against theoretical predictions to check the reliability of the solutions.\n\nSMCppd.py (Python, Git, June 2020 – May 2022)\n\nContributed essential Python code for stellar temperature calculation.\nMeasured differences in stellar atmosphere models compared to experimental spectral data.\nCreated an algorithm to read data files, denoise and smooth data, and take numerical measurements."
+  },
+  {
+    "objectID": "cv.html#technical-skills",
+    "href": "cv.html#technical-skills",
+    "title": "Curriculum Vitae",
+    "section": "Technical Skills",
+    "text": "Technical Skills\n\nLanguages: Julia, Python, FORTRAN, R, Mojo\nSoftware: Git, VSCode, MATLAB, Mathematica\nLibraries: PyTorch, NumPy, Matplotlib, SciPy, AstroPy, pandas, Makie, chebfun, ggplot\nFrameworks: Dedalus (Python), SciML (Julia)"
+  },
+  {
+    "objectID": "cv.html#plasma-physics-coursework",
+    "href": "cv.html#plasma-physics-coursework",
+    "title": "Curriculum Vitae",
+    "section": "Plasma Physics Coursework",
+    "text": "Plasma Physics Coursework\n\nSurvey of Plasma Physics: Graduate elective covering definition of a plasma, single-particle motion, and basic MHD.\nPlasma Waves: Graduate elective covering Landau damping, waves in cold/warm plasma, and magnetosonic & Alfvén waves.\nPlasma Material Interactions: Graduate elective on tokamak scrape-off layer physics: divertors/limiters and sputtering."
+  },
+  {
+    "objectID": "cv.html#pdf-viewer",
+    "href": "cv.html#pdf-viewer",
+    "title": "Curriculum Vitae",
+    "section": "Full Document (PDF)",
+    "text": "Full Document (PDF)\n\n\n\nYour browser does not support inline PDF viewing. Download the CV (PDF) instead."
+  },
+  {
+    "objectID": "notes.html",
+    "href": "notes.html",
+    "title": "Notes",
+    "section": "",
+    "text": "Order By\n      Default\n      \n        Title\n      \n      \n        Date - Oldest\n      \n      \n        Date - Newest\n      \n    \n  \n    \n      \n      \n    \n\n\n\n\n\nDust Acoustic Waves\n\n\n\nPlasma Physics\n\nDusty Plasma\n\n\n\n\nMulti-fluid derivation of the dust-acoustic wave dispersion relation and cold-dust acoustic speed.\n\n\n\n\n\n\nAug 17, 2025\n\n\n\n\n\n\n\nReductive Perturbation Methods\n\n\n\nAsymptotics\n\nPlasma Physics\n\n\n\n\nReference notes on the reductive perturbation method for soliton solutions and nonlinear wave equations.\n\n\n\n\n\n\nAug 17, 2025\n\n\n\n\n\n\n\nRoot-Finding\n\n\n\nNumerical Methods\n\n\n\n\nWorking notes on root-finding algorithms and order of convergence.\n\n\n\n\n\n\nJan 23, 2025\n\n\n\n\n\n\n\nTearing Modes\n\n\n\nPlasma Physics\n\nMHD Instabilities\n\n\n\n\nWorking notes and outline on linear and nonlinear tearing mode theory in reduced MHD.\n\n\n\n\n\n\nSep 1, 2024\n\n\n\n\n\nNo matching items"
+  },
+  {
+    "objectID": "notes/reductive-perturbation.html",
+    "href": "notes/reductive-perturbation.html",
+    "title": "Reductive Perturbation Methods",
+    "section": "",
+    "text": "See this article for information. Need to look into this more, seems a little strange, but has seen good results in comparison to experiments. Also provides a good way of analyzing nonlinear wave equations (or nonlinear systems in fluid mechanics like nonlinear dust acoustic waves)."
+  },
+  {
+    "objectID": "notes/tearing-modes.html",
+    "href": "notes/tearing-modes.html",
+    "title": "Tearing Modes",
+    "section": "",
+    "text": "We begin with the reduced MHD equations:\n\\begin{aligned}\n\\rho \\partial_{t} = \\grad p_{1} + \\vec{J}_{1} \\times \\vec{B} + \\vec{J} \\times \\vec{B}_{1}\n\\end{aligned}"
+  },
+  {
+    "objectID": "notes/tearing-modes.html#linear-tearing-modes",
+    "href": "notes/tearing-modes.html#linear-tearing-modes",
+    "title": "Tearing Modes",
+    "section": "Linear Tearing Modes",
+    "text": "Linear Tearing Modes\n\nNo Equilibrium Flow\n\n\nShear & Radial Flows"
+  },
+  {
+    "objectID": "notes/tearing-modes.html#nonlinear-tearing-modes",
+    "href": "notes/tearing-modes.html#nonlinear-tearing-modes",
+    "title": "Tearing Modes",
+    "section": "Nonlinear Tearing Modes",
+    "text": "Nonlinear Tearing Modes"
+  },
+  {
+    "objectID": "notes/tearing-modes.html#magnetic-islands",
+    "href": "notes/tearing-modes.html#magnetic-islands",
+    "title": "Tearing Modes",
+    "section": "Magnetic Islands",
+    "text": "Magnetic Islands"
+  }
+]

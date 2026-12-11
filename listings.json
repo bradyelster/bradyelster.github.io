@@ -1,0 +1,15 @@
+[
+  {
+    "listing": "/blog.html",
+    "items": []
+  },
+  {
+    "listing": "/notes.html",
+    "items": [
+      "/notes/dust-acoustic-waves.html",
+      "/notes/reductive-perturbation.html",
+      "/notes/root-finding.html",
+      "/notes/tearing-modes.html"
+    ]
+  }
+]
